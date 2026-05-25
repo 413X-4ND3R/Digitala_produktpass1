@@ -1,0 +1,868 @@
+/*Hämtar font*/
+@font-face {
+    font-family: 'Orbitron';
+    src: url('./orbitron-font/OrbitronMedium-Bz9B.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Orbitron';
+    src: url('./orbitron-font/OrbitronBold-10M0.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', 'Inter', sans-serif;
+    /*lägger till till hela sidan*/
+}
+
+/*Tar bort scroll*/
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    /* Bakgrundsbild */
+    font-family: 'Orbitron', 'Inter', sans-serif;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('First_page_background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #fff;
+}
+
+/*Header*/
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    /* Stil header */
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+}
+
+.header-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+
+.header-title {
+    /* "SAGA" */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 70px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: rgba(255, 255, 255, 1);
+    pointer-events: none;
+    /*Tar bort markera */
+    white-space: nowrap;
+    /*En rad*/
+    opacity: 1;
+}
+
+/* "SAGA" mobilvy (små skärmar under 600px) */
+@media (max-width: 600px) {
+    .header-title {
+        font-size: 35px;
+        /* Sänkt något från 40px för bättre balans */
+        letter-spacing: 4px;
+    }
+}
+
+/* Fix för extra små skärmar (t.ex. iPhone SE) där rubriken krockar med logotypen */
+@media (max-width: 400px) {
+    .header-title {
+        font-size: 22px;
+        /* Kraftigt minskad font för att inte överlappa logotypen på smala skärmar */
+        letter-spacing: 2px;
+    }
+}
+
+/* Hamburgermeny-knappen */
+.hamburger-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 18px;
+    margin-left: auto;
+    transition: transform 0.3s ease;
+}
+
+.hamburger-menu .bar {
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+    border-radius: 4px;
+}
+
+/* Den mörka versionen av staplarna som visas på den vita rullgardinen */
+.bar.black {
+    background-color: #000;
+}
+
+/* Osynlig klick-yta som ligger överst på hamburgermenyn */
+.hamburger-trigger {
+    position: fixed;
+    right: 15px;
+    top: 31px;
+    width: 28px;
+    height: 18px;
+    z-index: 4000;
+    cursor: pointer;
+}
+
+/* Hamburgermeny-overlay (rullgardinen) */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background-color: #ffffff;
+    z-index: 1500;
+    overflow: hidden;
+    /* Detta är nyckeln: det döljer allt utanför curatins höjd */
+    transition: height 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Innehåll inuti rullgardinen som ska ligga fixerat i toppen (Dark Header) */
+.overlay-header-content {
+    position: absolute;
+    /* Ändrat från fixed till absolute för att respektera parentens overflow: hidden */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    pointer-events: none;
+    z-index: 1600;
+    /* Ligger inuti overlayn */
+}
+
+.dark-text {
+    color: #000 !important;
+}
+
+/* Klass som läggs till via JavaScript för att 'dra ner' rullgardinen till önskad höjd */
+.menu-overlay.active {
+    height: 32.5vh;
+    /* Menyn är nu hälften så lång som tidigare (tidigare 65vh) */
+}
+
+/* Knappar + bild */
+main {
+    height: calc(100vh - 80px);
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Knappar + bild, dimensioner */
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: fit-content;
+    /* Bredd utgörs av bild*/
+    gap: 0px;
+    padding-bottom: 0px;
+}
+
+/* Saga (Hero) */
+.hero-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    pointer-events: none;
+}
+
+.hero-saga {
+    height: calc((100vh - 80px) * 0.4);
+    /* 40% av (skärm - headerns höjd) */
+    width: auto;
+    display: block;
+}
+
+/* Landscape (Desktop och mobil i liggande läge) */
+@media (orientation: landscape) {
+    .content-wrapper {
+        flex-direction: row;
+        /*Ordnar elementen i rad */
+        gap: 4vw;
+        padding-bottom: 0;
+        /*Tar bort paddingen för mobilvy*/
+    }
+
+    .button-stack {
+        /* Ändrar bredd på knapparna i landscape */
+        width: 50vw;
+        max-width: 450px;
+        min-width: unset;
+    }
+
+    /* Ger plats för texten i knappar */
+    .grid-button {
+        font-size: 0.9rem;
+    }
+
+    .title-row {
+        /*Ändrar avstånd från text och knapparnas kant*/
+        padding-left: 65px;
+        padding-right: 65px;
+    }
+
+    .hero-saga {
+        height: calc((100vh - 80px) * 0.8);
+        width: auto;
+    }
+}
+
+/*Ändrar storlek på UI vis större skärmar proportionellt*/
+@media (min-width: 768px) and (orientation: portrait) {
+    .button-stack {
+        max-width: 650px;
+        gap: 18px;
+    }
+
+    .hero-saga {
+        height: calc((100vh - 80px) * 0.5);
+    }
+
+    .grid-button {
+        font-size: 1.1rem;
+    }
+
+    .title-row {
+        /*Justerar sådan att texten inte överlapar pilarna*/
+        padding-left: 85px;
+        padding-right: 85px;
+    }
+
+    .grid-button.expanded .main-text {
+        transform: scale(1.4);
+        /*Titel*/
+    }
+}
+
+/* Avancerade hovringseffekter: Endast för enheter med en muspekare (Desktop)
+   Vi separerar detta från layouten så att touch-skärmar inte får knappar som fastnar i bytt läge. */
+@media (hover: hover) and (pointer: fine) {
+
+    /* Tar bort pilarna i desktopvy, krysset stannar (fadar in vid expandering) */
+    .grid-button .toggle-arrow {
+        display: none;
+    }
+
+    /* "Klicka för att se mer" i desktop */
+    .grid-button .hover-text {
+        display: block;
+    }
+
+    /* Lägger till funktion som gör att när knappen hovras över skjuts innehållet upp men begränsas till knappar som inte har expanderats*/
+    .grid-button:not(.expanded):hover .button-content {
+        transform: translateY(-8px);
+    }
+
+    /* Modifierar hur titeln av knappen ser ut när man hovrar över knappen */
+    .grid-button:not(.expanded):hover .main-text {
+        font-size: 0.65rem;
+        font-weight: 500;
+        text-transform: none;
+        letter-spacing: 0.5px;
+    }
+
+    /* "Klicka för att se mer" */
+    .grid-button:not(.expanded):hover .hover-text {
+        opacity: 1;
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+}
+
+/* Animationer */
+.main-text {
+    transition: all 0.3s ease;
+}
+
+/* knapp-ordning */
+.button-stack {
+    display: flex;
+    flex-direction: column;
+    width: 85vw;
+    max-width: 450px;
+    gap: 12px;
+    /* Spelar upp animation vid klick för att minska avstånnd mellan knapparna när en annan knapp öppnas.*/
+    transition: gap 0.5s cubic-bezier(0.25, 1, 0.5, 1), height 0.5s ease;
+}
+
+/* Expanderad knapp inte tar mer utrymme */
+.button-stack.has-expanded {
+    gap: 0;
+}
+
+/* Gemensam stil för de interaktiva knapparna */
+.grid-button {
+    width: 100%;
+    aspect-ratio: 8 / 1;
+    /* tvingar höjd vara en 1/8 av bredden*/
+    overflow: hidden;
+    position: relative;
+    background-color: #ffffff;
+    border: 2.25px solid #ffffff;
+    border-radius: 15px;
+    color: #333;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    /* Animering */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 0;
+    text-align: center;
+}
+
+
+/* Svarta kanter på knappar med hover */
+.grid-button:not(.expanded):hover {
+    border-color: #000;
+}
+
+/* Knapparsnas innebåll och rörelse */
+.button-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* inställningar för texten och pilen i varje knapp */
+.title-row {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 55px;
+}
+
+/* "Klicka för att se mer" */
+.hover-text {
+    display: none;
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+    margin-top: 5px;
+    text-transform: none;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* inställningar för ikoner (pil och kryss) */
+.toggle-arrow, .toggle-cross {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 18px;
+    width: auto;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.toggle-cross {
+    opacity: 0;
+}
+
+/* Logotyp-behållare */
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.menu-logo {
+    height: 50px;
+    width: auto;
+    display: block;
+}
+
+/* KLICK-ANIM*/
+
+/* Gör så att alla knappar förutom den som klickas på försvinner. */
+.grid-button.collapsed {
+    flex: 0 0 0px;
+    /* Ändra knappens dimensioner till 0*/
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    /*Tar bort avstånd mellan knapparna*/
+    border-width: 0;
+    pointer-events: none;
+    margin: 0;
+    font-size: 0;
+    overflow: hidden;
+}
+
+/* Den tryckta knappen växer för att ta över hela den nyskapade lediga ytan i behållaren */
+.grid-button.expanded {
+    flex: 1 1 auto;
+    /* Knappen växer och tar upp resten av utrymmet */
+    cursor: default;
+    /* pil */
+    background-color: #ffffff;
+    border-color: #000;
+    aspect-ratio: auto; /* Allow the height to grow based on content/flex */
+}
+
+/* Ändrar position för rubriken i expanderad knapp */
+.grid-button.expanded .button-content {
+    justify-content: flex-start;
+    padding-top: 8px;
+    height: 100%; /* Ensure content takes full height for internal scrolling */
+}
+
+.button-info-text {
+    display: none;
+    font-family: Arial, sans-serif;
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    padding: 10px 30px;
+    color: #333;
+    text-align: left;
+    margin-top: 5px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    
+    /* Enabled scrolling here instead of on the whole button */
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0; /* Important for flex-grow with overflow */
+}
+
+.grid-button.expanded .button-info-text {
+    display: block;
+    opacity: 1;
+}
+
+/* Anpassade scrollister för beskrivningstexten */
+.button-info-text::-webkit-scrollbar {
+    width: 4px;
+}
+
+.button-info-text::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.button-info-text::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+/* Titel inställningar i expanderad knapp. */
+.grid-button.expanded .main-text {
+    display: block;
+    transform: scale(1.25);
+    transform-origin: top center;
+}
+
+/* Stänger av hover-texten i expanderad knapp */
+.grid-button.expanded .hover-text {
+    display: none !important;
+}
+
+/* Växlar mellan pil och kryss med fade-in-out */
+.grid-button.expanded .toggle-arrow {
+    opacity: 0;
+}
+
+.grid-button.expanded .toggle-cross {
+    opacity: 1;
+}
+
+.button-info-text {
+    display: none;
+    font-family: Arial, sans-serif;
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    padding: 10px 30px;
+    color: #333;
+    text-align: left;
+    margin-top: 5px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.grid-button.expanded .button-info-text {
+    display: block;
+    opacity: 1;
+}
+
+/* Partnerloggor i slutet av beskrivningen */
+.partner-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 30px;
+    padding-bottom: 10px;
+}
+
+.partner-logo {
+    max-height: 40px;
+    width: auto;
+    opacity: 0.85;
+    filter: grayscale(100%); /* Gör loggorna smakfullt gråa för att matcha lyx-känslan */
+    transition: all 0.3s ease;
+}
+
+.partner-logo:hover {
+    opacity: 1;
+    filter: grayscale(0%);
+}
+
+/* Specifikationstabell - Matchar bilden */
+.spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    font-family: Arial, sans-serif !important;
+    color: #000;
+}
+
+.spec-table th, .spec-table td, .spec-table b {
+    font-family: Arial, sans-serif !important;
+}
+
+.spec-table th, .spec-table td {
+    text-align: left;
+    padding: 10px 15px;
+    border-bottom: 1.5px solid #000;
+    vertical-align: top;
+    line-height: 1.4;
+}
+
+.spec-table th {
+    font-weight: bold;
+    font-size: 1rem;
+    padding-top: 0;
+    border-bottom: 2px solid #000;
+}
+
+/* Vertikal linje mellan kolumnerna */
+.spec-table th:first-child, .spec-table td:first-child {
+    border-right: 1.5px solid #000;
+    width: 30%;
+    padding-left: 0;
+}
+
+.spec-table th:last-child, .spec-table td:last-child {
+    padding-right: 0;
+}
+
+.spec-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Specialfall för sista raden (colspan) */
+.spec-table td[colspan="2"] {
+    border-right: none;
+    padding-left: 0;
+}
+
+/* Sammanfattning av specifikationer - Matchar bilden */
+.spec-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    margin-bottom: 40px;
+    padding: 10px 0;
+    font-family: Arial, sans-serif !important;
+    color: #000;
+}
+
+.spec-column {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 10px; /* Reduced padding */
+    min-width: 0; /* Prevents flex overflow */
+}
+
+.spec-content {
+    text-align: center;
+    width: 100%;
+}
+
+.divider-left {
+    border-left: 1.5px solid #000;
+}
+
+.divider-right {
+    border-right: 1.5px solid #000;
+}
+
+.spec-label {
+    font-size: 0.65rem; /* Even smaller */
+    margin: 0 0 4px 0;
+    font-family: Arial, sans-serif !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #333;
+}
+
+.spec-value {
+    font-size: 0.95rem; /* Even smaller */
+    margin: 0 0 8px 0;
+    line-height: 1.1;
+    font-family: Arial, sans-serif !important;
+    font-weight: bold;
+}
+
+.spec-sub {
+    font-size: 0.6rem; /* Even smaller */
+    line-height: 1.25;
+    margin: 0;
+    font-family: Arial, sans-serif !important;
+    color: #444;
+}
+
+.spec-summary b {
+    font-weight: bold;
+}
+
+/* Anpassning för mobil */
+@media (max-width: 600px) {
+    .button-info-text {
+        font-size: 0.8rem;
+        padding: 5px 20px;
+        margin-top: 5px;
+    }
+
+    .spec-summary {
+        flex-direction: column;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .divider-left, .divider-right {
+        border-left: none;
+        border-right: none;
+        padding: 0;
+    }
+
+    .partner-logos {
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .partner-logo {
+        max-height: 30px;
+    }
+}
+
+/* Styling för Återvinningskarta */
+.map-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.recycling-map {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Donationskort - Matchar designen i bilden */
+.donation-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.donation-card {
+    background-color: #e6e6e6; /* Ljusgrå bakgrund för kortet */
+    width: 100%;
+    max-width: 380px;
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.donation-logo-box {
+    background-color: #ffffff;
+    width: 100%;
+    height: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.donation-logo {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.donation-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    color: #ffffff;
+    font-weight: bold;
+    font-family: Arial, sans-serif !important;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.donation-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.red-btn {
+    background-color: #cc0000; /* Röda korset-röd */
+}
+
+.blue-btn {
+    background-color: #1a335e; /* Myrorna-blå */
+}
+
+/* Mobil-anpassning för donationskort */
+@media (max-width: 600px) {
+    .donation-card {
+        padding: 20px;
+        max-width: 100%;
+    }
+    
+    .donation-logo-box {
+        height: 110px;
+    }
+    
+    .donation-btn {
+        font-size: 0.85rem;
+    }
+}
+
+/* Tvättinstruktioner och Skötselråd */
+.washing-instructions {
+    width: 100%;
+    padding: 10px 0;
+}
+
+.washing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 15px;
+    width: 100%;
+}
+
+.washing-item {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1.5px solid #eee;
+}
+
+.washing-item img {
+    max-width: 80px;
+    max-height: 80px;
+    margin-bottom: 12px;
+    object-fit: contain;
+}
+
+.washing-caption {
+    font-family: Arial, sans-serif !important;
+    font-size: 0.8rem;
+    text-align: center;
+    color: #000;
+    line-height: 1.3;
+}
+
+
+/* Centrerar den sista symbolen om den är ensam på sista raden */
+.washing-item:last-child:nth-child(odd) {
+    grid-column: 1 / span 2;
+    justify-self: center;
+    width: calc(50% - 7.5px);
+}
+
